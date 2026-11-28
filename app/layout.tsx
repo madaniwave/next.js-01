@@ -62,7 +62,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Menu from "@/components/menu";
-import { FavoritProvider } from "@/context/favorit-context";
+import { FavoritProvider } from "@/contexts/favorit-context";
 
 export const metadata: Metadata = {
   title: "Website Daffa - Next.js",
