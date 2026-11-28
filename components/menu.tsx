@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useFavorit } from "@/context/favorit-context";
+import { useFavorit } from "@/contexts/favorit-context";
 
 export default function Menu() {
   const { daftar } = useFavorit();

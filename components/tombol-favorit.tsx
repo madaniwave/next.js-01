@@ -1,6 +1,6 @@
 "use client";
 
-import { useFavorit } from "@/context/favorit-context";
+import { useFavorit } from "@/contexts/favorit-context";
 
 export default function TombolFavorit({ slug }: { slug: string }) {
   const { daftar, ubahFavorit } = useFavorit();
