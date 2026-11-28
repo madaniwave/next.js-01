@@ -34,26 +34,49 @@
 //   );
 // }
 
+// import type { Metadata } from "next";
+// import Menu from "../components/menu";
+// import "./globals.css";
+
+// export const metadata: Metadata = {
+//   title: "Website Daffa - Next.js",
+//   description: "Project Tugas Next.js",
+// };
+
+// export default function RootLayout({
+//   children,
+// }: Readonly<{
+//   children: React.ReactNode;
+// }>) {
+//   return (
+//     <html lang="id">
+//       <body>
+//         {/* Menu Navigasi Komponen Client */}
+//         <Menu />
+//         {children}
+//       </body>
+//     </html>
+//   );
+// }
+
 import type { Metadata } from "next";
-import Menu from "./menu";
 import "./globals.css";
+import Menu from "@/components/menu";
+import { FavoritProvider } from "@/context/favorit-context";
 
 export const metadata: Metadata = {
   title: "Website Daffa - Next.js",
   description: "Project Tugas Next.js",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
       <body>
-        {/* Menu Navigasi Komponen Client */}
-        <Menu />
-        {children}
+        <FavoritProvider>
+          <Menu />
+          {children}
+        </FavoritProvider>
       </body>
     </html>
   );
