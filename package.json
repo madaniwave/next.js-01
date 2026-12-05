@@ -9,10 +9,15 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
     "next": "16.3.8",
     "react": "19.2.8",
     "react-dom": "19.2.8",
+<<<<<<< HEAD
+    "zod": "^4.6.7"
+=======
     "react-hook-form": "^7.92.0"
+>>>>>>> 1b4d658fd56ae95c2549a9b5bb7d67cfcdf97193
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
