@@ -24,7 +24,8 @@ export default function TodoForm() {
       await tambahTodo(data.teks);
       reset();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Gagal menyimpan Todo ke server";
+      const message =
+        err instanceof Error ? err.message : "Gagal menyimpan Todo ke server";
       setError("root.server", { message });
     }
   };
@@ -60,7 +61,9 @@ export default function TodoForm() {
         )}
 
         {errors.root?.server && (
-          <p className="text-red-600 text-sm font-medium">{errors.root.server.message}</p>
+          <p className="text-red-600 text-sm font-medium">
+            {errors.root.server.message}
+          </p>
         )}
       </div>
     </form>

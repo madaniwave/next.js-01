@@ -43,7 +43,8 @@ export default function TodoItemRhf({ todo, saatEdit }: TodoItemRhfProps) {
       await saatEdit(todo.id, data.teks, todo.selesai);
       setSedangEdit(false);
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Gagal memperbarui Todo";
+      const message =
+        err instanceof Error ? err.message : "Gagal memperbarui Todo";
       setError("root.server", { message });
     }
   };
@@ -56,7 +57,9 @@ export default function TodoItemRhf({ todo, saatEdit }: TodoItemRhfProps) {
             <input
               type="text"
               aria-invalid={!!errors.teks}
-              aria-describedby={errors.teks ? `error-edit-${todo.id}` : undefined}
+              aria-describedby={
+                errors.teks ? `error-edit-${todo.id}` : undefined
+              }
               className="flex-1 border rounded px-3 py-1.5 text-slate-800 outline-none focus:ring-2 focus:ring-blue-500"
               {...register("teks")}
             />
@@ -84,7 +87,9 @@ export default function TodoItemRhf({ todo, saatEdit }: TodoItemRhfProps) {
           )}
 
           {errors.root?.server && (
-            <p className="text-red-600 text-sm font-medium">{errors.root.server.message}</p>
+            <p className="text-red-600 text-sm font-medium">
+              {errors.root.server.message}
+            </p>
           )}
         </form>
       </li>
@@ -100,7 +105,11 @@ export default function TodoItemRhf({ todo, saatEdit }: TodoItemRhfProps) {
           onChange={() => toggleTodo(todo.id)}
           className="h-4 w-4 rounded border-slate-300"
         />
-        <span className={todo.selesai ? "line-through text-slate-400" : "text-slate-800"}>
+        <span
+          className={
+            todo.selesai ? "line-through text-slate-400" : "text-slate-800"
+          }
+        >
           {todo.teks}
         </span>
       </div>
