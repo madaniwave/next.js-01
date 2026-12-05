@@ -1,45 +1,67 @@
 "use client";
 
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { schemaTodo, type DataTodo } from "@/lib/schema-todo";
 import { useTodos } from "@/contexts/todo-context";
 
 export default function TodoForm() {
-  const [teks, setTeks] = useState("");
-  const [prioritas, setPrioritas] = useState<"normal" | "penting">("normal");
   const { tambahTodo } = useTodos();
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!teks.trim()) return;
-    tambahTodo(teks, prioritas);
-    setTeks("");
-    setPrioritas("normal");
-  }
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<DataTodo>({
+    resolver: zodResolver(schemaTodo),
+    defaultValues: { teks: "" },
+  });
+
+  const onSubmit = async (data: DataTodo) => {
+    try {
+      await tambahTodo(data.teks);
+      reset();
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Gagal menyimpan Todo ke server";
+      setError("root.server", { message });
+    }
+  };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white p-4 rounded-lg border shadow-sm mb-6 flex flex-col gap-3">
-      <div className="flex gap-2">
-        <input
-          type="text"
-          value={teks}
-          onChange={(e) => setTeks(e.target.value)}
-          placeholder="Tulis tugas baru..."
-          className="flex-1 border rounded-lg px-4 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-        <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg transition">
-          Tambah
-        </button>
-      </div>
-      <div className="flex items-center gap-2 text-sm text-slate-600">
-        <span>Prioritas:</span>
-        <select
-          value={prioritas}
-          onChange={(e) => setPrioritas(e.target.value as "normal" | "penting")}
-          className="border rounded-md px-2 py-1 text-slate-700 focus:outline-none"
-        >
-          <option value="normal">Normal</option>
-          <option value="penting">Penting 🔥</option>
-        </select>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="bg-white border rounded-lg p-4 shadow-sm mb-6"
+    >
+      <div className="flex flex-col gap-3">
+        <div className="flex gap-2">
+          <input
+            type="text"
+            placeholder="Tulis tugas baru (minimal 3 karakter)..."
+            aria-invalid={!!errors.teks}
+            aria-describedby={errors.teks ? "error-tambah-teks" : undefined}
+            className="flex-1 border rounded px-3 py-2 text-slate-800 outline-none focus:ring-2 focus:ring-blue-500"
+            {...register("teks")}
+          />
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded transition disabled:bg-blue-300"
+          >
+            {isSubmitting ? "Menyimpan…" : "Tambah"}
+          </button>
+        </div>
+
+        {errors.teks && (
+          <p id="error-tambah-teks" className="text-red-500 text-sm">
+            {errors.teks.message}
+          </p>
+        )}
+
+        {errors.root?.server && (
+          <p className="text-red-600 text-sm font-medium">{errors.root.server.message}</p>
+        )}
       </div>
     </form>
   );
