@@ -86,10 +86,14 @@ function DetailIsi({ id }: { id: string }) {
         <p className="text-lg text-slate-700 mb-4 font-medium">{todo.teks}</p>
         <div className="flex gap-4 text-sm mb-6">
           <span className="text-slate-500">
-            Status: <strong className={todo.selesai ? "text-green-600" : "text-amber-600"}>{todo.selesai ? "Selesai" : "Belum Selesai"}</strong>
+            Status:{" "}
+            <strong className={todo.selesai ? "text-green-600" : "text-amber-600"}>
+              {todo.selesai ? "Selesai" : "Belum Selesai"}
+            </strong>
           </span>
           <span className="text-slate-500">
-            Prioritas: <strong className="text-slate-700 capitalize">{todo.prioritas || "normal"}</strong>
+            Prioritas:{" "}
+            <strong className="text-slate-700 capitalize">{todo.prioritas || "normal"}</strong>
           </span>
         </div>
         <Link href="/todo" className="text-blue-600 hover:underline font-medium">
